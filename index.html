@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #eef1f6;
+      color: #222;
+      line-height: 1.6;
+      padding: 30px 15px;
+    }
+
+    .form-wrapper {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      padding: 30px 35px 35px;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      color: #1f3c88;
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #667;
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    fieldset {
+      border: 1px solid #d6dbe6;
+      border-radius: 10px;
+      padding: 18px 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    legend {
+      font-weight: 600;
+      color: #1f3c88;
+      padding: 0 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #33415c;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cfd6e4;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fbfcfe;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #1f3c88;
+      box-shadow: 0 0 0 3px rgba(31, 60, 136, 0.12);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 70px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #1f3c88;
+    }
+
+    .choice-group {
+      margin-top: 4px;
+    }
+
+    .choice {
+      display: inline-block;
+      font-weight: 400;
+      font-size: 0.95rem;
+      margin: 0 22px 6px 0;
+    }
+
+    .choice input {
+      margin-right: 6px;
+      accent-color: #1f3c88;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #7a8299;
+      margin-top: 4px;
+    }
+
+    .actions {
+      margin-top: 10px;
+    }
+
+    button {
+      display: inline-block;
+      width: 48%;
+      margin-right: 2%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.15s;
+    }
+
+    .btn-submit {
+      background: #1f3c88;
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background: #16306d;
+    }
+
+    .btn-reset {
+      background: #e6eaf3;
+      color: #33415c;
+    }
+
+    .btn-reset:hover {
+      background: #d5dbea;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+  </style>
+</head>
+<body>
+
+  <main class="form-wrapper">
+    <h1>Student Registration</h1>
+    <p class="subtitle">Create your student account at Al-Aqsa University</p>
+
+    <form action="/register" method="POST" enctype="multipart/form-data">
+
+      <!-- TODO 1: Personal Information -->
+      <fieldset>
+        <legend>Personal Information</legend>
+
+        <div class="field">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required minlength="3" maxlength="50">
+        </div>
+
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8">
+        </div>
+
+        <div class="field">
+          <label for="confirm-password">Confirm Password</label>
+          <input type="password" id="confirm-password" name="confirm_password" placeholder="Repeat your password" required minlength="8">
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of Birth</label>
+          <input type="date" id="dob" name="date_of_birth" required>
+        </div>
+      </fieldset>
+
+      <!-- TODO 2: Contact Information -->
+      <fieldset>
+        <legend>Contact Information</legend>
+
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="059-123-4567" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" title="Format: 059-123-4567" required>
+          <p class="hint">Format: 059-123-4567</p>
+        </div>
+
+        <div class="field">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" placeholder="Street, city, country"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="major">Major</label>
+          <input type="text" id="major" name="major" list="majors" placeholder="Start typing your major">
+          <datalist id="majors">
+            <option value="Information Technology">
+            <option value="Computer Science">
+            <option value="Management Information Systems">
+            <option value="Networks and Mobile">
+            <option value="Software Engineering">
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label for="portfolio">Portfolio / GitHub URL</label>
+          <input type="url" id="portfolio" name="portfolio" placeholder="https://github.com/username">
+        </div>
+
+        <div class="field">
+          <label for="city">City</label>
+          <select id="city" name="city" required>
+            <option value="">-- Select a city --</option>
+            <option value="gaza">Gaza</option>
+            <option value="khan-younis">Khan Younis</option>
+            <option value="rafah">Rafah</option>
+            <option value="deir-al-balah">Deir al-Balah</option>
+            <option value="jabalia">Jabalia</option>
+            <option value="nablus">Nablus</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <!-- TODO 3: Preferences -->
+      <fieldset>
+        <legend>Preferences</legend>
+
+        <div class="field">
+          <label>Gender</label>
+          <div class="choice-group">
+            <label class="choice" for="male"><input type="radio" id="male" name="gender" value="male" required> Male</label>
+            <label class="choice" for="female"><input type="radio" id="female" name="gender" value="female"> Female</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Interests</label>
+          <div class="choice-group">
+            <label class="choice" for="coding"><input type="checkbox" id="coding" name="interests" value="coding"> Coding</label>
+            <label class="choice" for="design"><input type="checkbox" id="design" name="interests" value="design"> Design</label>
+            <label class="choice" for="gaming"><input type="checkbox" id="gaming" name="interests" value="gaming"> Gaming</label>
+            <label class="choice" for="reading"><input type="checkbox" id="reading" name="interests" value="reading"> Reading</label>
+            <label class="choice" for="sports"><input type="checkbox" id="sports" name="interests" value="sports"> Sports</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="skill-level">Skill Level (1 - 10)</label>
+          <input type="range" id="skill-level" name="skill_level" min="1" max="10" step="1" value="5">
+        </div>
+
+        <div class="field">
+          <label for="grad-year">Expected Graduation Year</label>
+          <input type="number" id="grad-year" name="graduation_year" min="2024" max="2032" step="1" placeholder="2028">
+        </div>
+
+        <div class="field">
+          <label for="fav-color">Favorite Color</label>
+          <input type="color" id="fav-color" name="favorite_color" value="#1f3c88">
+        </div>
+      </fieldset>
+
+      <!-- TODO 4: Profile Picture -->
+      <fieldset>
+        <legend>Profile Picture</legend>
+
+        <div class="field">
+          <label for="photo">Upload your photo</label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+          <p class="hint">Accepted formats: any image file (JPG, PNG, GIF...)</p>
+        </div>
+      </fieldset>
+
+      <!-- TODO 5: Terms & Buttons -->
+      <div class="field">
+        <label class="choice" for="terms"><input type="checkbox" id="terms" name="terms" required> I agree to the Terms and Conditions</label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit">Register</button>
+        <button type="reset" class="btn-reset">Reset Form</button>
+      </div>
+
+    </form>
+  </main>
+
+</body>
+</html>
